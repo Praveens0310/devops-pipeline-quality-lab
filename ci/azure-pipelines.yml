@@ -1,0 +1,7 @@
+trigger:
+  - main
+pool:
+  vmImage: ubuntu-22.04
+steps:
+  - script: python3 test_pipeline_gate.py
+    displayName: Run tests

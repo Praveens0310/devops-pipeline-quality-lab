@@ -1,0 +1,9 @@
+stages:
+  - test
+  - package
+test:
+  stage: test
+  script: python3 test_pipeline_gate.py
+package:
+  stage: package
+  script: echo "artifact packaging stage (authored config, not run on GitLab)"

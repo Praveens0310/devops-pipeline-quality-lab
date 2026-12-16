@@ -1,0 +1,13 @@
+# Ansible-style config-management playbook, authored + YAML-validated locally.
+# Not applied to any host; no enterprise fleet claimed.
+- hosts: lab
+  become: false
+  tasks:
+    - name: Ensure app directory exists
+      ansible.builtin.file:
+        path: /tmp/lab-app
+        state: directory
+    - name: Render config from template variables
+      ansible.builtin.copy:
+        dest: /tmp/lab-app/config.json
+        content: '{"env": "lab", "debug": false}'
